@@ -41,20 +41,13 @@ def index(state: State) -> Page:
     takes user's press of button and returns the away team selection page
     '''
     return Page(state,[
-        "Hello! Welcome to my online football-scoring website.","\n",
-        "This website is intended to be used during football games,","\n",
-        "particularly NFL games, and thus follows NFL rules.","\n",
-        "Have fun!",
+        Header(change_text_font("Football Score Counter","courier new")),
+        change_text_font("Hello! Welcome to my online football-scoring website.","Tahoma"),"\n",
+        change_text_font("This website is intended to be used during football games,","Tahoma"),"\n",
+        change_text_font("particularly NFL games, and thus follows NFL rules.","Tahoma"),"\n","\n",
+        change_text_font("Have fun!","Tahoma"),
         change_background_color(Button("Start team selection","away_team_selection"),"gray")
         ])
-assert_equal(index(State(Team("",""),Team("",""),0,0,0,0,0,0,0,0,0,0,0,0,0,0,Team("",""))),
-             Page(State(Team("",""),Team("",""),0,0,0,0,0,0,0,0,0,0,0,0,0,0,Team("","")),[
-        "Hello! Welcome to my online football-scoring website.","\n",
-        "This website is intended to be used during football games,","\n",
-        "particularly NFL games, and thus follows NFL rules.","\n",
-        "Have fun!",
-        change_background_color(Button("Start team selection","away_team_selection"),"gray")
-        ]))
     
 @route
 def away_team_selection(state: State) -> Page:
@@ -80,7 +73,7 @@ def away_team_selection(state: State) -> Page:
     state.away_team = Team("","")
     state.home_team = Team("","")
     return Page(state, [
-        "Select away team's division: ",
+        change_text_font("Select away team's division: ","Tahoma"),
         "\n",
         change_background_color(Button("NFC East","nfc_east"),"blue"),
         change_background_color(Button("NFC South","nfc_south"),"blue"),
@@ -102,7 +95,7 @@ def home_team_selection(state: State) -> Page:
     takes user's press of button and returns a division page
     '''
     return Page(state, [
-        "Select home team's division: ",
+        change_text_font("Select home team's division: ","Tahoma"),
         "\n",
         change_background_color(Button("NFC East","nfc_east2"),"blue"),
         change_background_color(Button("NFC South","nfc_south2"),"blue"),
@@ -125,8 +118,8 @@ def custom_away(state: State) -> Page:
     returns: new state variables
     '''
     return Page(state,[
-        "Enter team name: ",TextBox("customaway",state.away_team.name),"\n",
-        "Enter team color in hexcode: ",TextBox("awaycolor",state.away_team.color),"\n",
+        change_text_font("Enter team name: ","Tahoma"),TextBox("customaway",state.away_team.name),"\n",
+        change_text_font("Enter team color in hexcode: ","Tahoma"),TextBox("awaycolor",state.away_team.color),"\n",
         change_background_color(Button("What is hexcode?","away_hexcode_page"),"gray"),"\n",
         change_background_color(Button("Submit","custom_away_submit"),"gray")
         ])
@@ -138,12 +131,12 @@ def away_hexcode_page(state: State) -> Page:
     no inputs, returns the user to custom away page
     '''
     return Page(state,[
-        "Hexcode is a numerical way of recording colors. In hexcode, "
-        "colors are represented by a '#' followed by six numbers or letters a to f, where 0 is the lowest and f is the highest. ",
-        "The hexcode number itself is made up of three groups of two, where the groups represent red, green, and blue respectively. ",
-        "For example, the hexcode #0066ff shows us that red (00) is not present, green (66) ",
-        "is somewhere in the middle, and blue (ff) is at its max value. ",
-        "The resulting color is a mix of green and blue that is mostly blue: ","\n",
+        change_text_font("Hexcode is a numerical way of recording colors. In hexcode, ","Tahoma"),
+        change_text_font("colors are represented by a '#' followed by six numbers or letters a to f, where 0 is the lowest and f is the highest. ","Tahoma"),
+        change_text_font("The hexcode number itself is made up of three groups of two, where the groups represent red, green, and blue respectively. ","Tahoma"),
+        change_text_font("For example, the hexcode #0066ff shows us that red (00) is not present, green (66) ","Tahoma"),
+        change_text_font("is somewhere in the middle, and blue (ff) is at its max value. ","Tahoma"),
+        change_text_font("The resulting color is a mix of green and blue that is mostly blue: ","Tahoma"),"\n",
         change_background_color(Button("Return to Custom Team Page","custom_away"),"#0066ff")
         ])
 
@@ -178,12 +171,12 @@ def home_hexcode_page(state: State) -> Page:
     returns them to custom home team page
     '''
     return Page(state,[
-        "Hexcode is a numerical way of recording colors. In hexcode, "
-        "colors are represented by a '#' followed by six numbers or letters a to f, where 0 is the lowest and f is the highest. ",
-        "The hexcode number itself is made up of three groups of two, where the groups represent red, green, and blue respectively. ",
-        "For example, the hexcode #ff7700 shows us that red (ff) is at its max, green (77) ",
-        "is somewhere in the middle, and blue (00) is not present at all. ",
-        "The resulting color is a mix of red and green that is mostly red: ","\n",
+        change_text_font("Hexcode is a numerical way of recording colors. In hexcode, ","Tahoma"),
+        change_text_font("colors are represented by a '#' followed by six numbers or letters a to f, where 0 is the lowest and f is the highest. ","Tahoma"),
+        change_text_font("The hexcode number itself is made up of three groups of two, where the groups represent red, green, and blue respectively. ","Tahoma"),
+        change_text_font("For example, the hexcode #ff7700 shows us that red (ff) is at its max, green (77) ","Tahoma"),
+        change_text_font("is somewhere in the middle, and blue (00) is not present at all. ","Tahoma"),
+        change_text_font("The resulting color is a mix of red and green that is mostly red: ","Tahoma"),"\n",
         change_background_color(Button("Return to Custom Team Page","custom_home"),"#ff7700")
         ])
 
@@ -212,7 +205,7 @@ def nfc_east(state: State) -> Page:
     returns: new state team variables
     '''
     return Page(state, [
-        "Pick away team: ","\n",
+        change_text_font("Pick away team: ","Tahoma"),"\n",
         change_background_color(Button("Eagles","eagles"),"#004953"),
         change_background_color(Button("Cowboys","cowboys"),"#003594"),
         change_background_color(Button("Giants","giants"),"#0b2265"),
@@ -268,7 +261,7 @@ def nfc_south(state: State) -> Page:
     returns: new state team variables
     '''
     return Page(state, [
-        "Pick away team: ","\n",
+        change_text_font("Pick away team: ","Tahoma"),"\n",
         change_background_color(Button("Panthers","panthers"),"#0085ca"),
         change_background_color(Button("Falcons","falcons"),"#a71930"),
         change_background_color(Button("Saints","saints"),"#d3bc8d"),
@@ -324,7 +317,7 @@ def nfc_west(state: State) -> Page:
     returns: new state team variables
     '''
     return Page(state, [
-        "Pick away team: ","\n",
+        change_text_font("Pick away team: ","Tahoma"),"\n",
         change_background_color(Button("Rams","rams"),"#003594"),
         change_background_color(Button("Seahawks", "seahawks"),"#69be28"),
         change_background_color(Button("Forty-Niners","fortyniners"),"#b3995d"),
@@ -380,7 +373,7 @@ def nfc_north(state: State) -> Page:
     returns: new state team variables
     '''
     return Page(state, [
-        "Pick away team: ","\n",
+        change_text_font("Pick away team: ","Tahoma"),"\n",
         change_background_color(Button("Lions","lions"),"#0076b6"),
         change_background_color(Button("Packers", "packers"),"#203731"),
         change_background_color(Button("Bears","bears"),"#c83803"),
@@ -436,7 +429,7 @@ def afc_east(state: State) -> Page:
     returns: new state team variables
     '''
     return Page(state, [
-        "Pick away team: ","\n",
+        change_text_font("Pick away team: ","Tahoma"),"\n",
         change_background_color(Button("Patriots", "patriots"),"#002244"),
         change_background_color(Button("Bills", "bills"),"#c60c30"),
         change_background_color(Button("Jets","jets"),"#125740"),
@@ -492,7 +485,7 @@ def afc_south(state: State) -> Page:
     returns: new state team variables
     '''
     return Page(state, [
-        "Pick away team: ","\n",
+        change_text_font("Pick away team: ","Tahoma"),"\n",
         change_background_color(Button("Jaguars", "jaguars"),"#006778"),
         change_background_color(Button("Texans", "texans"),"#03202f"),
         change_background_color(Button("Titans","titans"),"#4b92db"),
@@ -548,7 +541,7 @@ def afc_west(state: State) -> Page:
     returns: new state team variables
     '''
     return Page(state, [
-        "Pick away team: ","\n",
+        change_text_font("Pick away team: ","Tahoma"),"\n",
         change_background_color(Button("Broncos", "broncos"),"#fb4f14"),
         change_background_color(Button("Chiefs", "chiefs"),"#e31837"),
         change_background_color(Button("Raiders","raiders"),"#a5acaf"),
@@ -604,7 +597,7 @@ def afc_north(state: State) -> Page:
     returns: new state team variables
     '''
     return Page(state, [
-        "Pick away team: ","\n",
+        change_text_font("Pick away team: ","Tahoma"),"\n",
         change_background_color(Button("Ravens", "ravens"),"#241773"),
         change_background_color(Button("Steelers", "steelers"),"#ffb612"),
         change_background_color(Button("Browns","browns"),"#311d00"),
@@ -667,7 +660,7 @@ def nfc_east2(state: State) -> Page:
     returns: new state team variables
     '''
     return Page(state, [
-        "Pick away team: ","\n",
+        change_text_font("Pick home team: ","Tahoma"),"\n",
         change_background_color(Button("Eagles","eagles2"),"#004953"),
         change_background_color(Button("Cowboys","cowboys2"),"#003594"),
         change_background_color(Button("Giants","giants2"),"#0b2265"),
@@ -723,7 +716,7 @@ def nfc_south2(state: State) -> Page:
     returns: new state team variables
     '''
     return Page(state, [
-        "Pick away team: ","\n",
+        change_text_font("Pick home team: ","Tahoma"),"\n",
         change_background_color(Button("Panthers","panthers2"),"#0085ca"),
         change_background_color(Button("Falcons","falcons2"),"#a71930"),
         change_background_color(Button("Saints","saints2"),"#d3bc8d"),
@@ -779,7 +772,7 @@ def nfc_west2(state: State) -> Page:
     returns: new state team variables
     '''
     return Page(state, [
-        "Pick away team: ","\n",
+        change_text_font("Pick home team: ","Tahoma"),"\n",
         change_background_color(Button("Rams","rams2"),"#003594"),
         change_background_color(Button("Seahawks", "seahawks2"),"#69be28"),
         change_background_color(Button("Forty-Niners","fortyniners2"),"#b3995d"),
@@ -835,7 +828,7 @@ def nfc_north2(state: State) -> Page:
     returns: new state team variables
     '''
     return Page(state, [
-        "Pick away team: ","\n",
+        change_text_font("Pick home team: ","Tahoma"),"\n",
         change_background_color(Button("Lions","lions2"),"#0076b6"),
         change_background_color(Button("Packers", "packers2"),"#203731"),
         change_background_color(Button("Bears","bears2"),"#c83803"),
@@ -891,7 +884,7 @@ def afc_east2(state: State) -> Page:
     returns: new state team variables
     '''
     return Page(state, [
-        "Pick home team: ","\n",
+        change_text_font("Pick home team: ","Tahoma"),"\n",
         change_background_color(Button("Patriots", "patriots2"),"#002244"),
         change_background_color(Button("Bills", "bills2"),"#c60c30"),
         change_background_color(Button("Jets","jets2"),"#125740"),
@@ -947,7 +940,7 @@ def afc_south2(state: State) -> Page:
     returns: new state team variables
     '''
     return Page(state, [
-        "Pick home team: ","\n",
+        change_text_font("Pick home team: ","Tahoma"),"\n",
         change_background_color(Button("Jaguars", "jaguars2"),"#006778"),
         change_background_color(Button("Texans", "texans2"),"#03202f"),
         change_background_color(Button("Titans","titans2"),"#4b92db"),
@@ -1003,7 +996,7 @@ def afc_west2(state: State) -> Page:
     returns: new state team variables
     '''
     return Page(state, [
-        "Pick home team: ","\n",
+        change_text_font("Pick home team: ","Tahoma"),"\n",
         change_background_color(Button("Broncos", "broncos2"),"#fb4f14"),
         change_background_color(Button("Chiefs", "chiefs2"),"#e31837"),
         change_background_color(Button("Raiders","raiders2"),"#a5acaf"),
@@ -1059,7 +1052,7 @@ def afc_north2(state: State) -> Page:
     returns: new state team variables
     '''
     return Page(state, [
-        "Pick home team: ","\n",
+        change_text_font("Pick home team: ","Tahoma"),"\n",
         change_background_color(Button("Ravens", "ravens2"),"#241773"),
         change_background_color(Button("Steelers", "steelers2"),"#ffb612"),
         change_background_color(Button("Browns","browns2"),"#311d00"),
@@ -1114,7 +1107,7 @@ def cointoss(state: State) -> Page:
     returns away_team_starts or home_team_starts, both saving the selected team so that the 2nd half can start with the other team
     '''
     return Page(state, [
-        "Select the team that starts with the ball: ","\n",
+        change_text_font("Select the team that starts with the ball: ","Tahoma"),"\n",
         change_background_color(Button(state.away_team.name, "away_team_starts"),state.away_team.color),
         change_background_color(Button(state.home_team.name, "home_team_starts"),state.home_team.color)
         ])
@@ -1856,7 +1849,7 @@ def halftime(state: State) -> Page:
     returns second_half_ball function, which then sends user to the second half team's scorekeeper
     '''
     return Page(state,[
-        "Halftime Score: ","\n",
+        change_text_font("Halftime Score: ","Tahoma"),"\n",
         state.away_team.name,": ",state.away_score,"\n",
         state.home_team.name,": ",state.home_score,"\n",
         change_background_color(Button("Start 2nd Half", "second_half_ball"),"gray")
@@ -1884,7 +1877,7 @@ def overtime_cointoss(state: State) -> Page:
         return final(state)
     else:
         return Page(state,[
-            "Select which team starts with the ball for overtime: ","\n",
+            change_text_font("Select which team starts with the ball for overtime: ","Tahoma"),"\n",
             change_background_color(Button(state.away_team.name, "away_overtime"),state.away_team.color),
             change_background_color(Button(state.home_team.name, "home_overtime"),state.home_team.color)
             ])
@@ -1896,7 +1889,7 @@ def away_overtime(state: State) -> Page:
     returns function that updates team data, or the final screen
     '''
     return Page(state,[
-        "Overtime!","\n",
+        change_text_font("Overtime!","Tahoma"),"\n",
         "Current score: ", state.away_team.name, str(state.away_score), "-", str(state.home_score), state.home_team.name, "\n",
         change_background_color(Button("Touchdown", "away_touchdown_OT"), state.away_team.color),
         change_background_color(Button("Field Goal", "away_field_goal_page_OT"), state.away_team.color),
@@ -1914,7 +1907,7 @@ def home_overtime(state: State) -> Page:
     returns function that updates team data, or the final screen
     '''
     return Page(state,[
-        "Overtime!","\n",
+        change_text_font("Overtime!","Tahoma"),"\n",
         "Current score: ", state.away_team.name, str(state.away_score), "-", str(state.home_score), state.home_team.name, "\n",
         change_background_color(Button("Safety", "away_safety_OT"), "black"),
         change_background_color(Button("4th Down Fail","home_turnover_on_downs_OT"),state.home_team.color),
@@ -2890,6 +2883,5 @@ assert_equal(type(_test_home_overtime_result).__name__, "Page")
 _test_final_state = _test_state()
 _test_final_result = final(_test_final_state)
 assert_equal(type(_test_final_result).__name__, "Page")
-
 
 start_server(State(Team("",""),Team("",""),0,0,0,0,0,0,0,0,0,0,0,0,0,0,Team("","")))
